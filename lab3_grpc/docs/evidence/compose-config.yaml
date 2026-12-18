@@ -1,0 +1,49 @@
+name: proga-grpc
+services:
+  marketplace:
+    build:
+      context: /Users/gr34a/Documents/Герцена/3КУРС/PROGA/lab3_grpc/microservices
+      dockerfile: marketplace/Dockerfile
+    depends_on:
+      recommendations:
+        condition: service_healthy
+        required: true
+    environment:
+      RECOMMENDATIONS_HOST: recommendations
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - from urllib.request import urlopen; urlopen('http://localhost:8000/openapi.json', timeout=2).close()
+      timeout: 3s
+      interval: 5s
+      retries: 10
+    image: marketplace
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8000
+        published: "8000"
+        protocol: tcp
+  recommendations:
+    build:
+      context: /Users/gr34a/Documents/Герцена/3КУРС/PROGA/lab3_grpc/microservices
+      dockerfile: recommendations/Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import grpc; c=grpc.insecure_channel('localhost:50051'); grpc.channel_ready_future(c).result(timeout=2); c.close()
+      timeout: 3s
+      interval: 5s
+      retries: 10
+    image: recommendations
+    networks:
+      default: null
+networks:
+  default:
+    name: proga-grpc_default

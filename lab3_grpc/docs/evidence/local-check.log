@@ -1,0 +1,44 @@
+Recommendations service listening on 50051
+INFO:     Started server process [5519]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55723 - "GET /openapi.json HTTP/1.1" 200 OK
+Marketplace: http://127.0.0.1:8000/
+OpenAPI: http://127.0.0.1:8000/docs
+INFO:     127.0.0.1:55724 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+REST: 200 [{'id': 8, 'title': 'Solaris'}, {'id': 6, 'title': "Ender's Game"}]
+INFO:     127.0.0.1:55727 - "GET /api/v1/recommendations?user_id=1&max_results=50 HTTP/1.1" 422 Unprocessable Content
+Validation: 422
+INFO:     127.0.0.1:55730 - "GET / HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:55731 - "GET /api/v1/recommendations?user_id=1&category=science_fiction&max_results=2 HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:55732 - "GET /?category=science_fiction HTTP/1.1" 200 OK
+.INFO:     127.0.0.1:55733 - "GET /?category=invalid HTTP/1.1" 422 Unprocessable Content
+...............BuildReport: клиент больше не ждёт, прекращаем работу.
+...                                                   [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/gr34a/Documents/Герцена/3КУРС/PROGA/lab3_grpc/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+22 passed, 1 warning in 1.86s
+INFO:     Started server process [5521]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55767 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55768 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 200 OK
+Old Marketplace → new Recommendations: 200 [{'id': 4, 'title': 'The Name of the Rose'}, {'id': 1, 'title': 'The Maltese Falcon'}, {'id': 3, 'title': 'The Hound of the Baskervilles'}]
+INFO:     127.0.0.1:55771 - "GET /api/v1/recommendations?user_id=1 HTTP/1.1" 503 Service Unavailable
+Stopped Recommendations: 503 {'detail': 'Recommendations service is unavailable'}
+INFO:     127.0.0.1:55773 - "GET /openapi.json HTTP/1.1" 200 OK
+CHECK PASSED
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5521]
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [5519]

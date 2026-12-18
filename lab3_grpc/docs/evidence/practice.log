@@ -1,0 +1,194 @@
+
+--- Ячейка 9 ---
+id: 1
+title: "Solaris"
+authors {
+  name: "Stanisław Lem"
+  birth_year: 1921
+}
+genre: GENRE_FICTION
+attributes {
+  key: "publisher"
+  value: "MON"
+}
+attributes {
+  key: "language"
+  value: "pl"
+}
+published_at {
+  seconds: -283996800
+}
+isbn: "978-0-15-602760-1"
+
+
+--- Ячейка 11 ---
+bytes 100 байт
+08 01 12 07 53 6f 6c 61 72 69 73 1a 13 0a 0e 53 74 61 6e 69 73 c5 82 61 77 20 4c 65 6d 10 81 0f 20 01 2a 10 0a 09 70 75 62 6c 69 73 68 65 72 12 03 4d 4f 4e 2a 0e 0a 08 6c 61 6e 67 75 61 67 65 12 02 70 6c 32 0b 08 80 9b ca f8 fe ff ff ff ff 01 3a 11 39 37 38 2d 30 2d 31 35 2d 36 30 32 37 36 30 2d 31
+Объекты равны: True
+Заголовок после разбора: Solaris
+
+--- Ячейка 13 ---
+{"id": "1", "title": "Solaris", "authors": [{"name": "Stanis\u0142aw Lem", "birthYear": 1921}], "genre": "GENRE_FICTION", "attributes": {"language": "pl", "publisher": "MON"}, "publishedAt": "1961-01-01T00:00:00Z", "isbn": "978-0-15-602760-1"}
+
+JSON:     243 байт
+protobuf: 100 байт
+1961-01-01T00:00:00Z
+
+--- Ячейка 15 ---
+protobuf:   49566 байт
+JSON:      152597 байт  (в 3.1 раза больше)
+
+Сериализация: protobuf 0.154 мс, json 2.613 мс
+Разбор:        protobuf 0.274 мс, json 3.936 мс
+
+--- Ячейка 17 ---
+'' 0 0 [] {}
+Пустое сообщение занимает 0 байт
+published_at задано? False
+birth_year задано? False
+birth_year задано после присваивания 0? True
+ValueError: Field library.v1.Book.title does not have presence.
+
+--- Ячейка 19 ---
+Задано: isbn
+Задано: ebook_url | isbn теперь: ''
+                      '1' → TypeError: 'str' object cannot be interpreted as an integer
+   1180591620717411303424 → ValueError: Value out of range: 1180591620717411303424
+                      1.5 → TypeError: 'float' object cannot be interpreted as an integer
+TypeError: Fail to convert to Timestamp. Expected a datetime object got Timestamp
+1970-01-01 00:00:00
+
+--- Ячейка 21 ---
+поле  1  VARINT  1
+поле  2  LEN     b'Solaris'
+поле  3  LEN     b'\n\x0eStanis\xc5\x82aw Lem\x10\x81\x0f'
+поле  4  VARINT  1
+поле  5  LEN     b'\n\tpublisher\x12\x03MON'
+поле  5  LEN     b'\n\x08language\x12\x02pl'
+поле  6  LEN     b'\x08\x80\x9b\xca\xf8\xfe\xff\xff\xff\xff\x01'
+поле  7  LEN     b'978-0-15-602760-1'
+
+--- Ячейка 23 ---
+  поле  1  LEN     b'Stanis\xc5\x82aw Lem'
+  поле  2  VARINT  1921
+
+--- Ячейка 26 ---
+a = 300                   3 байт: 08 ac 02
+a = 150                   3 байт: 08 96 01
+b = 'testing'             9 байт: 12 07 74 65 73 74 69 6e 67
+negative = -1 (int32)    11 байт: 18 ff ff ff ff ff ff ff ff ff 01
+zigzag = -1 (sint32)      2 байт: 20 01
+zigzag = 1 (sint32)       2 байт: 20 02
+nums = [1, 2, 300]        6 байт: 2a 04 01 02 ac 02
+
+--- Ячейка 30 ---
+v1 читает данные v2: id: 1
+name: "Ann"
+
+email старому коду неизвестен, но сохранён: True
+После пересылки через старый код: id: 1
+name: "Ann"
+email: "ann@example.com"
+
+v2 читает данные v1: id: 2
+name: "Bob"
+ email = ''
+
+--- Ячейка 32 ---
+id = 3 | name = 0
+
+--- Ячейка 37 ---
+['GRPC_GENERATED_VERSION', 'GRPC_VERSION', 'Greeter', 'GreeterServicer', 'GreeterStub', 'add_GreeterServicer_to_server', 'first_version_is_lower', 'grpc', 'helloworld__pb2', 'warnings']
+
+--- Ячейка 42 ---
+Server started, listening on 50051
+Сервер запущен, PID 5368
+
+--- Ячейка 43 ---
+Will try to greet world ...
+Greeter client received: Hello, you!
+Greeter client received: Hello again, you!
+— You're Heisenberg.
+— You're goddamn right.
+Goodbye, you!
+
+--- Ячейка 49 ---
+Расширенный контракт: SayMyName и SayGoodbye
+Will try to greet world ...
+Greeter client received: Hello, you!
+Greeter client received: Hello again, you!
+— You're Heisenberg.
+— You're goddamn right.
+Goodbye, you!
+
+--- Ячейка 52 ---
+— You're Heisenberg.
+— You're goddamn right.
+
+--- Ячейка 54 ---
+Сервер остановлен, код завершения -15
+
+--- Ячейка 60 ---
+Сервер Stats запущен
+
+--- Ячейка 61 ---
+ 0.0 с: 5
+ 0.2 с: 4
+ 0.4 с: 3
+ 0.6 с: 2
+ 0.8 с: 1
+ 1.0 с: 0
+
+--- Ячейка 62 ---
+Сумма 16.5 из 4 чисел
+
+--- Ячейка 63 ---
+  → отправляем 10
+  ← среднее после 1 чисел: 10.0
+  → отправляем 20
+  ← среднее после 2 чисел: 15.0
+  → отправляем 30
+  ← среднее после 3 чисел: 20.0
+  → отправляем 40
+  ← среднее после 4 чисел: 25.0
+
+--- Ячейка 64 ---
+20 19 18 17 
+Вызов завершён: StatusCode.CANCELLED
+Ошибка: StatusCode.INVALID_ARGUMENT — start must be >= 0
+
+--- Ячейка 65 ---
+Сервер Stats остановлен
+
+--- Ячейка 70 ---
+Сервер LibraryService запущен
+
+--- Ячейка 72 ---
+Solaris — Stanisław Lem
+Метаданные ответа: {'x-request-id': 'req-42', 'x-served-by': 'library-1'}
+
+--- Ячейка 74 ---
+id=2: A Brief History of Time
+id=999: NOT_FOUND — Book 999 not found
+id=0: INVALID_ARGUMENT — id must be positive
+
+--- Ячейка 75 ---
+1 Solaris
+4 Roadside Picnic
+
+--- Ячейка 77 ---
+без токена          0.0 с  UNAUTHENTICATED — Missing or invalid token
+Countdown: клиент отключился
+короткий дедлайн    0.5 с  DEADLINE_EXCEEDED — Deadline Exceeded
+BuildReport: клиент больше не ждёт, прекращаем работу
+успех               1.0 с  OK: 4 книги, {'GENRE_HISTORY': 1, 'GENRE_SCIENCE': 1, 'GENRE_FICTION': 2}
+
+--- Ячейка 79 ---
+id=1: Solaris
+id=2: A Brief History of Time
+id=3: The Guns of August
+id=4: Roadside Picnic
+id=42: NOT_FOUND
+
+--- Ячейка 81 ---
+Сервер LibraryService остановлен

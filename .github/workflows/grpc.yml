@@ -1,0 +1,33 @@
+name: Protobuf and gRPC practice
+on:
+  push:
+    paths: ['lab3_grpc/**', '.github/workflows/grpc.yml']
+  pull_request:
+    paths: ['lab3_grpc/**', '.github/workflows/grpc.yml']
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab3_grpc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements.txt
+      - run: python generate.py
+      - run: python practice_demo.py
+      - run: python run_local.py --check
+  containers:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab3_grpc/microservices
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait
+      - run: docker compose exec -T recommendations pytest -q
+      - run: docker compose exec -T marketplace pytest -q test_marketplace_integration.py
+      - run: docker compose down
+        if: always()
