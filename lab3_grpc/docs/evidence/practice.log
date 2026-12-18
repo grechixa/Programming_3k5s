@@ -153,7 +153,7 @@ Goodbye, you!
   ← среднее после 4 чисел: 25.0
 
 --- Ячейка 64 ---
-20 19 18 17 
+20 19 18 17
 Вызов завершён: StatusCode.CANCELLED
 Ошибка: StatusCode.INVALID_ARGUMENT — start must be >= 0
 
